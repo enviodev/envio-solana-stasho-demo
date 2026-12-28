@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stasho on Solana, by Envio</title>
+<meta name="description" content="Check that a site is the build its owner signed, open every earlier build, and watch Stasho write to Solana in real time. Independent demo by Envio.">
+<meta property="og:title" content="Stasho on Solana, by Envio">
+<meta property="og:description" content="Is this site the one its owner signed? Check it against Solana in your browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d12'/%3E%3Cg fill='%2300e1fa'%3E%3Crect x='6' y='14' width='4' height='11' rx='1.5'/%3E%3Crect x='14' y='7' width='4' height='18' rx='1.5'/%3E%3Crect x='22' y='11' width='4' height='14' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="./node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="./node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2">
+</head>
+<body data-state="behind">
+<svg hidden><symbol id="envio" viewBox="0 0 390 94"><path d="M64.87 74.1V92.82H4.14252e-06V0.520002H63.7V19.24H21.32V37.18H57.72V54.47H21.32V74.1H64.87ZM99.1423 40.04V92.82H77.8223V0.520002H94.7223L137.492 54.86V0.520002H158.812V92.82H141.392L99.1423 40.04ZM189.855 0.520002L211.565 67.86L233.015 0.520002H255.505L221.965 92.82H201.035L167.235 0.520002H189.855ZM264.063 92.82V0.520002H285.383V92.82H264.063ZM343.467 93.6C336.534 93.6 330.25 92.3 324.617 89.7C319.07 87.0133 314.26 83.46 310.187 79.04C306.2 74.5333 303.124 69.5067 300.957 63.96C298.79 58.3267 297.707 52.52 297.707 46.54C297.707 40.3867 298.834 34.5367 301.087 28.99C303.427 23.4433 306.634 18.5033 310.707 14.17C314.867 9.75 319.764 6.28334 325.397 3.77C331.03 1.25667 337.184 1.3113e-06 343.857 1.3113e-06C350.704 1.3113e-06 356.9 1.34334 362.447 4.03C368.08 6.63 372.89 10.1833 376.877 14.69C380.95 19.1967 384.07 24.2667 386.237 29.9C388.404 35.4467 389.487 41.1233 389.487 46.93C389.487 53.0833 388.36 58.9333 386.107 64.48C383.854 70.0267 380.647 75.01 376.487 79.43C372.327 83.7633 367.43 87.23 361.797 89.83C356.25 92.3433 350.14 93.6 343.467 93.6ZM319.417 46.8C319.417 50.3533 319.937 53.82 320.977 57.2C322.017 60.4933 323.534 63.44 325.527 66.04C327.607 68.64 330.164 70.72 333.197 72.28C336.23 73.84 339.697 74.62 343.597 74.62C347.67 74.62 351.224 73.84 354.257 72.28C357.29 70.6333 359.804 68.4667 361.797 65.78C363.79 63.0933 365.264 60.1033 366.217 56.81C367.257 53.43 367.777 50.0067 367.777 46.54C367.777 42.9867 367.257 39.5633 366.217 36.27C365.177 32.9767 363.617 30.03 361.537 27.43C359.457 24.7433 356.9 22.6633 353.867 21.19C350.834 19.7167 347.41 18.98 343.597 18.98C339.524 18.98 335.97 19.76 332.937 21.32C329.99 22.88 327.477 25.0033 325.397 27.69C323.404 30.29 321.887 33.28 320.847 36.66C319.894 39.9533 319.417 43.3333 319.417 46.8Z"/></symbol></svg>
+<a class="strip" href="https://envio.dev/app"><svg viewBox="0 0 390 94" aria-hidden="true"><use href="#envio"/></svg><span class="long">Building on Solana? Turn your program into a real-time API and analytics.</span> <b>Start free →</b></a>
+<header><div>
+<div class="lock"><a href="https://envio.dev" aria-label="Envio"><svg viewBox="0 0 390 94" aria-hidden="true"><use href="#envio"/></svg></a><span>Stasho on Solana</span></div>
+<nav aria-label="Sections"><a href="#check">Check a site</a><a href="#builds">Builds</a><a href="#live">Live</a><a href="#logs">Logs</a><a href="#envio-part">Built with Envio</a></nav>
+<span class="status" id="status"><i class="dot"></i><span class="status-label">Connecting</span></span>
+</div></header>
+<main>
+<section class="band hero-band" id="check"><div class="hero">
+<div>
+<h1>Is this site the one its owner signed?</h1>
+<p><a href="https://stasho.xyz">Stasho</a> hosts sites whose builds are signed on Solana. This page compares the newest signed build with what the site serves you right now.</p>
+<form class="find" id="site-form"><input id="site" aria-label="Domain" value="stasho.xyz" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn on">Check</button></form>
+<p class="who">Independent demo by Envio, from public Solana data. Not affiliated with Stasho.</p>
+</div>
+<div class="card" id="verdict" aria-live="polite"></div>
+</div></section>
+<section class="band" id="builds"><div id="history"></div></section>
+<section class="band black" id="live"><div class="live">
+<div><p class="on"><i class="dot"></i><span class="status-label">Connecting</span></p><h2>Written to Solana, as it happens</h2>
+<p>Signed builds and the states of Stasho’s logs. Every line is a real transaction you can open.</p>
+<p class="small"><span class="status-detail"></span></p></div>
+<ol id="feed"></ol>
+</div></section>
+<section class="band" id="logs"><div>
+<h2>Logs that can’t be quietly rewritten</h2>
+<p>Stasho keeps its records in logs, and writes each log’s state to Solana. If an old entry changed, the hashes would stop matching.</p>
+<div class="days" id="days"></div>
+<div class="box ask"><div><h3>Find any hash, commit or transaction</h3><p class="note">Many public RPCs keep only recent history. This API keeps all of Stasho’s, and finds one record in one query.</p></div>
+<div><form class="find" id="hash-form"><input id="hash" aria-label="Hash, commit or transaction" placeholder="Hash, commit or transaction" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn on">Find</button></form>
+<button class="link" id="newest">Try it with the records log’s newest state</button>
+<div id="answer" aria-live="polite"></div></div></div>
+</div></section>
+<section class="band envio" id="envio-part"><div>
+<div class="two"><div>
+<div class="by">Powered by <svg viewBox="0 0 390 94" aria-hidden="true"><use href="#envio"/></svg></div>
+<h2>Four months of Solana, ready in under 20 seconds</h2>
+<p>That’s how long Envio took to find every record on this page, from an empty database to the latest block. Now it follows the chain as new blocks land.</p>
+<div class="btns"><a class="btn grad" href="https://envio.dev/app">Start free</a><a class="btn" href="https://docs.envio.dev/docs/HyperIndex/solana">Solana docs</a></div>
+</div>
+<div class="win"><div class="tabs" role="tablist" aria-label="The code behind this page" id="tabs"></div><pre tabindex="0" id="code"></pre>
+<div class="cmd"><code id="cmd">pnpx envio init svm</code><button class="btn" id="copy">Copy</button></div></div></div>
+<div class="four">
+<div><b>43M</b><h3>slots covered</h3><p>HyperSync goes straight to the memos that matter.</p></div>
+<div><b>No IDL</b><h3>needed</h3><p>Stasho writes plain text in memos. Eight letters are enough to find it.</p></div>
+<div><b>1 query</b><h3>for any record</h3><p>By domain, build, commit or hash, however old it is.</p></div>
+<div><b>~200</b><h3>lines of code</h3><p>Config, schema and handlers. That’s the whole backend.</p></div>
+</div></div></section>
+</main>
+<footer class="band"><div>
+<p><b>Independent demo by <a href="https://envio.dev">Envio</a>, from public Solana data. Not affiliated with, sponsored or endorsed by <a href="https://stasho.xyz">Stasho</a>.</b> Names belong to their owners and are used only to say whose public records are shown. The check compares fingerprints that Solana, DNS and the site’s own server give. It doesn’t judge what a site contains.</p>
+</div></footer>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

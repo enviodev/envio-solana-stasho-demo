@@ -1,0 +1,64 @@
+enum RecordKind {
+  Publish
+  Bind
+  Unbind
+  Transfer
+  Accept
+}
+
+enum Log {
+  Records
+  Audit
+  Updates
+}
+
+"A domain whose builds are signed on Solana."
+type Domain {
+  id: ID!
+  "The publishing key bound to it now, if any."
+  key: String
+  "Its newest signed build."
+  cid: String
+  version: String
+  publishedAt: Int
+  builds: Int!
+  records: [SiteRecord!]! @derivedFrom(field: "domain")
+}
+
+"One signed record about a domain. Its id is the transaction's signature."
+type SiteRecord {
+  id: ID!
+  domain: Domain! @index
+  kind: RecordKind! @index
+  "The key that signed it. Stasho signs Bind and Unbind, the owner the rest."
+  signer: String!
+  "Publish: the build's fingerprint, and the commit or tag it came from."
+  cid: String @index
+  version: String
+  "Bind, Unbind and Transfer: the key it is about."
+  key: String
+  slot: Int!
+  time: Int! @index
+}
+
+"A log's state, written to Solana so it can't be changed later."
+type Anchor {
+  "The transaction's signature."
+  id: ID!
+  log: Log! @index
+  "What it commits to: the log's root, its newest entry, or a batch of reports."
+  hash: String! @index
+  "How many entries the log had."
+  entries: Int!
+  slot: Int!
+  time: Int! @index
+}
+
+type AnchorDay {
+  id: ID!
+  log: Log!
+  "Unix time the UTC day starts."
+  date: Int! @index
+  anchors: Int!
+  entries: Int!
+}

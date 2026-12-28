@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=./node_modules/envio/svm.schema.json
+name: stasho
+description: Every record Stasho writes to Solana. Which build each site signed, and the anchors that keep its logs honest.
+ecosystem: svm
+chains:
+  - id: solana
+    # Just before Stasho's first record (slot 443,504,704, Sep 1 2026).
+    start_slot: 443500000
+programs:
+  # Stasho has no program of its own: each record is text in a memo. A memo has
+  # no discriminator either, so its first eight letters stand in for one.
+  - name: Memo
+    program_id: MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr
+    instructions:
+      # A site's signed record: stasho-vf:1:pub:{…}
+      - name: siteRecord
+        discriminator: "0x73746173686f2d76" # stasho-v
+        accounts: [signer]
+      # The records log's root: stasho-log:1:{…}
+      - name: recordsAnchor
+        discriminator: "0x73746173686f2d6c" # stasho-l
+        accounts: [signer]
+      # The audit log's newest entry: stasho-anchor:1:{…}
+      - name: auditAnchor
+        discriminator: "0x73746173686f2d61" # stasho-a
+        accounts: [signer]
+      # A batch of App VM update reports: stasho-update-anchor:1:{…}
+      - name: updatesAnchor
+        discriminator: "0x73746173686f2d75" # stasho-u
+        accounts: [signer]
