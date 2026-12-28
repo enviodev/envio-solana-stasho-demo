@@ -17,6 +17,8 @@ export const span = (seconds: number) => {
   if (s < DAY) return `${Math.floor(s / 3600)} h`;
   return s < 2 * DAY ? "1 day" : `${Math.floor(s / DAY)} days`;
 };
+/** "9 seconds", "3.4 minutes". */
+export const lasting = (seconds: number) => (seconds < 100 ? `${Math.round(seconds)} seconds` : `${(seconds / 60).toFixed(1).replace(/\.0$/, "")} minutes`);
 export const short = (text: string) => (text.length > 14 ? text.slice(0, 5) + "…" + text.slice(-5) : text);
 /** A commit is known by its first seven letters. Other versions are short already. */
 export const version = (text: string) => (/^[0-9a-f]{40}$/.test(text) ? text.slice(0, 7) : text);

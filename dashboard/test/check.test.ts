@@ -19,8 +19,16 @@ const cases: [name: string, records: SiteRecord[], seen: Omit<Seen, "at"> | unde
   ["the domain has a key but no build", records.slice(0, 1), { dns: "new", served: "new" }, "unsigned"],
 ];
 for (const [name, records, seen, state] of cases) {
-  test(`${state} when ${name}`, () => assert.equal(verdict(records, seen && { ...seen, at: 0 }).state, state));
+  test(`${state} when ${name}`, () => assert.equal(verdict(records, seen && { ...seen, at: 100 }, 100).state, state));
 }
+
+test("never calls a build unsigned on data older than the look at the site", () => {
+  const says = (records: SiteRecord[], served: string, known: number) => verdict(records, { served, at: 1_000 }, known).state;
+  assert.deepEqual(
+    [says(records, "stranger", 999), says(records, "new", 999), says(records, "old", 999), says([], "stranger", 900), says([], "stranger", 990)],
+    ["unknown", "match", "older", "unknown", "unsigned"],
+  );
+});
 
 test("reads the size and root out of a signed checkpoint", () => {
   const note = "stasho.xyz/records-log\n362\nSrl2h25ZQ1IAJ8pw/rMMJdXCIKwOZIt+m4/H8BP+x5g=\n\n— stasho.xyz/records-log jNe6s2IY6p9RaP6j\n";

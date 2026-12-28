@@ -11,6 +11,9 @@ export const live = {} as { data: Data; seen: Record<string, Seen> };
 const connection: Connection = { answeredAt: 0, movedAt: 0, failing: false };
 export const status = () => statusOf(connection, Date.now() / 1000);
 
+/** Everything on Solana up to this time, in Unix seconds, is in the data on the page. */
+export const known = () => connection.snapshotAt ?? connection.chain?.blockTime ?? 0;
+
 const listeners: (() => void)[] = [];
 export const onData = (listener: () => void) => listeners.push(listener);
 

@@ -1,5 +1,5 @@
 import type { SiteRecord } from "./api.ts";
-import { day } from "./format.ts";
+import { clock, day } from "./format.ts";
 
 /** What the web says a domain serves, read by the visitor's own browser. */
 export type Seen = { dns?: string; served?: string; at: number };
@@ -26,10 +26,14 @@ export async function look(domain: string): Promise<Seen> {
 
 export type Verdict = { state: "match" | "older" | "differs" | "unsigned" | "unknown"; title: string; detail: string };
 
-/** Compares a domain's newest signed build with what the web says it serves. `records` are its own, newest first. */
-export function verdict(records: SiteRecord[], seen: Seen | undefined): Verdict {
+/** Compares a domain's newest signed build with what the web says it serves. `records` are its own, newest first,
+ * and hold everything signed up to `known`. A build signed after that must not be called unsigned. */
+export function verdict(records: SiteRecord[], seen: Seen | undefined, known: number): Verdict {
   const builds = records.filter((r) => r.kind === "Publish"), signed = builds[0];
+  const waiting = (detail: string): Verdict => ({ state: "unknown", title: "Can’t tell yet", detail: `${detail} The Solana data here is from ${clock(known)}.` });
   if (!signed) {
+    // A few seconds behind is normal, and a domain's first build is rare.
+    if (seen && seen.at - known > 60) return waiting("No signed build so far.");
     return { state: "unsigned", title: "No signed build", detail: "Nothing on Solana says what this site should serve." };
   }
   if (!seen) return { state: "unknown", title: "Checking", detail: "Asking the site and its DNS." };
@@ -42,6 +46,7 @@ export function verdict(records: SiteRecord[], seen: Seen | undefined): Verdict 
       : { state: "match", title: "Yes, it’s the signed one", detail: `Solana and ${seen.served ? "the site itself" : "DNS"} name the same build.` };
   }
   const older = builds.find((r) => r.cid === other);
+  if (!older && known < seen.at) return waiting("The site serves a build that may have just been signed.");
   return older
     ? { state: "older", title: "It’s an earlier signed build", detail: `The owner signed it on ${day(older.time)}. A newer one can take a while to spread.` }
     : { state: "differs", title: "It’s a build nobody signed", detail: "What the site serves has no record on Solana." };

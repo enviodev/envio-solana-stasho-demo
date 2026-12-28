@@ -2,7 +2,8 @@ import "./style.css";
 import type { Anchor, LogName, SiteRecord } from "./api.ts";
 import { look, newestCheckpoint, verdict, type Seen, type Verdict } from "./check.ts";
 import { $, DAY, accountUrl, bars, buildUrl, clock, day, esc, int, short, span, txUrl, version } from "./format.ts";
-import { find, live, onData, start, status, type Found } from "./live.ts";
+import { find, known, live, onData, start, status, type Found } from "./live.ts";
+import { speed } from "./speed.ts";
 import { snippets } from "./snippets.ts";
 
 const MARKS: Record<Verdict["state"], string> = { match: "✓", older: "↺", differs: "!", unsigned: "–", unknown: "…" };
@@ -21,7 +22,7 @@ let picked: string | undefined;
 const recordsOf = (name: string) => live.data.SiteRecord.filter((r) => r.domain_id === name);
 
 function drawVerdict() {
-  const records = recordsOf(domain), build = records.find((r) => r.kind === "Publish"), says = verdict(records, seen);
+  const records = recordsOf(domain), build = records.find((r) => r.kind === "Publish"), says = verdict(records, seen, known());
   const side = (title: string, note: string, cid: string | null | undefined, missing: string) =>
     `<div class="side${cid && build && cid !== build.cid ? " off" : ""}"><div><b>${title}</b><small>${note}</small></div>${cid ? bars(cid) : `<div class="none">${missing}</div>`}</div>`;
   const waiting = seen ? "No answer" : "Asking…";
@@ -119,7 +120,7 @@ function told({ record, anchor }: Found, missing: string) {
 }
 async function lookUp(text: string) {
   answer("<p>Looking…</p>");
-  try { told(await find(text), "Stasho hasn’t written that to Solana. Paste a whole hash, or at least seven letters of a commit."); }
+  try { told(await find(text), `Stasho hadn’t written that to Solana by ${clock(known())}. Paste a whole hash, or at least seven letters of a commit.`); }
   catch { answer("<p>The API can’t be reached right now. Try again in a minute.</p>"); }
 }
 async function newest() {
@@ -148,6 +149,7 @@ function showStatus() {
 const newestId = () => [live.data.SiteRecord[0]?.id, live.data.Anchor[0]?.id].join();
 
 snippets();
+$("#deploys").innerHTML = speed();
 $("#site-form").onsubmit = (e) => {
   e.preventDefault();
   const name = $<HTMLInputElement>("#site").value.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/[/?#].*$/, "").replace(/\.$/, "");
@@ -168,6 +170,8 @@ drawDays();
 showStatus();
 setInterval(showStatus, 1000);
 onData(() => {
+  // An answer that waited for newer Solana data may be ready now.
+  if ($("#verdict").dataset.verdict !== verdict(recordsOf(domain), seen, known()).state) drawVerdict();
   if (newestId() !== drawn) {
     drawn = newestId();
     drawDays(); drawHistory(); drawVerdict();
