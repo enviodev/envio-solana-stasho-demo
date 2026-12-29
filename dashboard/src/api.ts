@@ -1,5 +1,5 @@
 /** The indexer's GraphQL API on Envio Cloud. Each deployment has its own URL. */
-export const GRAPHQL_URL: string = import.meta.env?.VITE_GRAPHQL_URL ?? "https://indexer.dev.hyperindex.xyz/eb756bd/v1/graphql";
+export const GRAPHQL_URL: string = import.meta.env?.VITE_GRAPHQL_URL ?? "https://indexer.dev.hyperindex.xyz/580f1ba/v1/graphql";
 
 export async function gql<T>(query: string, variables: Record<string, unknown> = {}, url = GRAPHQL_URL): Promise<T> {
   if (!url) throw new Error("No API to ask yet");
