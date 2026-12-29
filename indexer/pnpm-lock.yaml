@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       envio:
-        specifier: 3.21.1
-        version: 3.21.1
+        specifier: 3.22.0
+        version: 3.22.0
     devDependencies:
       '@types/node':
         specifier: 24.12.2
@@ -190,33 +190,33 @@ packages:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
 
-  envio-darwin-arm64@3.21.1:
-    resolution: {integrity: sha512-QrQDSaP4rbs5IlD1p2fn+vqaEbwRtqk3cZyfqd8avjg0tec9De1eY5NCFrk3BX+2Q068Faqa7r89Hf9Dx36OIA==}
+  envio-darwin-arm64@3.22.0:
+    resolution: {integrity: sha512-JXjjAPfNJZoqNUFX/jf3bXkTHGNpoXrI9pzA/frktPGG6+MnDzatpWACSyUMM91fOCRD3bevSvfudJCZIyiD5A==}
     cpu: [arm64]
     os: [darwin]
 
-  envio-darwin-x64@3.21.1:
-    resolution: {integrity: sha512-br8KyQRdU4N6bvkXNqXBbbIan8NsvG2hCE7HPfw95H/yVBYsZnpdFZ3HhOXkrVntk4dDTKd4HQR5q465TinErg==}
+  envio-darwin-x64@3.22.0:
+    resolution: {integrity: sha512-3Por3P/Nk9E9MFs3Xw2pG6NEPoqTa9G4Jk0q/o2/9Pg1Y++V65Rz7HSY6jPjkP2Xmk9hngbRpGSU+Cwj7mj4SA==}
     cpu: [x64]
     os: [darwin]
 
-  envio-linux-arm64@3.21.1:
-    resolution: {integrity: sha512-aRLOeVU6JwQZNS0tP/d9chkzOQbfhxdldDFif7cza8iXHYA6/Z15PCL8JjDlhOBmrmSrPCrmQ4QudeR/N0ahqQ==}
+  envio-linux-arm64@3.22.0:
+    resolution: {integrity: sha512-WELCKdeVPnyRDRMd5dnIAgmNUf7NU0h6SFRK6Fjd+ek1kipysuruSfK/71m26WZMkejTT/v0E4zfCAxUq5QiBg==}
     cpu: [arm64]
     os: [linux]
 
-  envio-linux-x64-musl@3.21.1:
-    resolution: {integrity: sha512-xthynWCaKclUeAvlUYdSBDNbLy78gIyZD4/LbIhjPbCW/F6sCgAx5g5YB1x57dvnSMYARnn7Sgz0vkqn+XsNEw==}
+  envio-linux-x64-musl@3.22.0:
+    resolution: {integrity: sha512-Ty4Af5GD21lvan0xltyQSuhaeXKz5XLO8leBKzdkjsVh3nvjjF2Ad1n+Jfp3NYDZp9l7MAa6eUXODzQXlEE69w==}
     cpu: [x64]
     os: [linux]
 
-  envio-linux-x64@3.21.1:
-    resolution: {integrity: sha512-pEBLjk+wTDcFVrp2Q/tlLPr6LLHsE9LAUJp34qoNkUayvfyy5sDuHFAOnVZ86IdrnnU0pgFyPyjNmBqXn//gBA==}
+  envio-linux-x64@3.22.0:
+    resolution: {integrity: sha512-Y3qLq3aFXDLEtNfYdf6Xukm4HG7HrYTqRXUw6CtaLwKbAjEyJLx0r28MYuSBZ/wj3Co49ahsjW1AuE/aqYUMKQ==}
     cpu: [x64]
     os: [linux]
 
-  envio@3.21.1:
-    resolution: {integrity: sha512-n1A6jEfTvpD7Mspi08IYCA0qTtR3C3QQdKUsO857PYI+LVW2LxN5n7TcEgZF0qJKeKe9dkKdBSKi9rm4qtQaTA==}
+  envio@3.22.0:
+    resolution: {integrity: sha512-9/77YHeM9h/JANghaHMtPfVENpZKSqfpub3UJL02It2vjBjH4MeiYV9CSjdSaH6B+ocrnTA+atWv1yzfjI+yWg==}
     engines: {node: '>=22.15.0'}
     hasBin: true
 
@@ -602,31 +602,31 @@ snapshots:
 
   detect-libc@2.1.2: {}
 
-  envio-darwin-arm64@3.21.1:
+  envio-darwin-arm64@3.22.0:
     optional: true
 
-  envio-darwin-x64@3.21.1:
+  envio-darwin-x64@3.22.0:
     optional: true
 
-  envio-linux-arm64@3.21.1:
+  envio-linux-arm64@3.22.0:
     optional: true
 
-  envio-linux-x64-musl@3.21.1:
+  envio-linux-x64-musl@3.22.0:
     optional: true
 
-  envio-linux-x64@3.21.1:
+  envio-linux-x64@3.22.0:
     optional: true
 
-  envio@3.21.1:
+  envio@3.22.0:
     dependencies:
       '@rescript/runtime': 12.3.1
       rescript-schema: 9.5.1
     optionalDependencies:
-      envio-darwin-arm64: 3.21.1
-      envio-darwin-x64: 3.21.1
-      envio-linux-arm64: 3.21.1
-      envio-linux-x64: 3.21.1
-      envio-linux-x64-musl: 3.21.1
+      envio-darwin-arm64: 3.22.0
+      envio-darwin-x64: 3.22.0
+      envio-linux-arm64: 3.22.0
+      envio-linux-x64: 3.22.0
+      envio-linux-x64-musl: 3.22.0
     transitivePeerDependencies:
       - rescript
 
