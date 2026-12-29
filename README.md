@@ -2,6 +2,8 @@
 
 Is this site the one its owner signed? [Stasho](https://stasho.xyz) hosts sites whose builds are signed on Solana. This demo reads those records with [Envio](https://envio.dev) and compares them, in your browser, with what the site serves right now.
 
+**[Open the demo](https://enviodev.github.io/envio-solana-stasho-demo/)**
+
 - **Check a site:** its newest signed build on Solana, beside what DNS names and what the site serves.
 - **See how fast it is:** how long deploys take to go live, and to be proved on Solana. Deploy times come from Stasho's own [public records](https://docs.stasho.xyz/reference/records-api.html).
 - **Open any earlier build:** every signed build is still there, by its fingerprint.
